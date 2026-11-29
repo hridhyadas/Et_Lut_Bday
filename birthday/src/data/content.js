@@ -43,6 +43,11 @@ export const LETTER_CONTENT = {
 // m25: 959x1280 → portrait
 // m26: 960x1280 → portrait
 
+const withBase = (path) => {
+  if (/^https?:\/\//.test(path)) return path;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+};
+
 export const GALLERY_PHOTOS = [
   { id: 1,  src: '/photos/m1.jpeg',  alt: 'Memory 1',  title: 'Rainy StyleUnion',         date: 'Memory 01', memory: 'The rainy day we went on a little adventure, escaping into our own cozy world, wrapped in our personal blanket of darkness.', aspect: 'portrait' },
   { id: 2,  src: '/photos/m2.jpeg',  alt: 'Memory 2',  title: 'Black and Black',      date: 'Memory 02', memory: 'Your kisses give me superpowers, especially when you kiss my favourite spot.', aspect: 'portrait' },
@@ -74,4 +79,4 @@ export const GALLERY_PHOTOS = [
   { id: 28, src: '/photos/m28.jpeg', alt: 'Memory 28', title: 'KFC Date',           date: 'Memory 28', memory: 'Hunger, love, endless chit-chat and unexpected little moments!', aspect: 'portrait' },
   { id: 29, src: '/photos/m29.jpeg', alt: 'Memory 29', title: 'Cute Road Trip',         date: 'Memory 29', memory: 'My favourite view will always be the world with you standing next to me.', aspect: 'portrait' },
   { id: 30, src: '/photos/m30.jpeg', alt: 'Memory 30', title: 'Forever Favourite',    date: 'Memory 30', memory: 'Thirty memories in, and you are still the best thing that has ever happened to me.', aspect: 'portrait' },
-];
+].map((photo) => ({ ...photo, src: withBase(photo.src) }));
